@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="منصة الأستاذة منى الجنيدي - أحياء وجيولوجيا للمرحلة الثانوية. شرح مبسط، متابعة مستمرة، ومحتوى مميز." />
+  <title>منى الجنيدي | منصة الأحياء والجيولوجيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="الرئيسية">
+        <img class="brand-logo" src="https://cdn.infinityacademy.app/images/NIKuKwms80oCGlVPXquVJgTrfjE7CwcOIICK8494.png" alt="منى الجنيدي">
+        <span class="brand-text">
+          <span class="brand-name">أ/ منى الجنيدي</span>
+          <span class="brand-sub">أحياء &middot; جيولوجيا</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#grades" class="nav-link">الصفوف الدراسية</a>
+        <a href="#features" class="nav-link">مميزاتنا</a>
+        <a href="#about" class="nav-link">عن المدرّسة</a>
+        <a href="https://monaelgnedyplus.infinityapp.app/books" class="nav-link" target="_blank" rel="noopener">متجر الكتب</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع" title="تبديل الوضع">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-ghost" href="login.html" id="loginBtn">تسجيل الدخول</a>
+        <a class="btn btn-primary" href="register.html" id="registerBtn">إنشاء حساب</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="grid-overlay"></div>
+      <div class="floating-cell cell-1"><i class="fa-solid fa-dna"></i></div>
+      <div class="floating-cell cell-2"><i class="fa-solid fa-microscope"></i></div>
+      <div class="floating-cell cell-3"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>منصتك الأولى لتفوق الأحياء</p>
+        <h1 class="hero-title">
+          <span class="hero-title-top">الأستاذة</span>
+          <span class="hero-title-main">منى <span class="accent">الجنيدي</span></span>
+        </h1>
+        <p class="hero-subtitle">مُعلمة مادتي <strong>الأحياء والجيولوجيا</strong> للثانوية العامة</p>
+        <p class="hero-desc">
+          نفهم الأحياء ببساطة… ونحفظها بالفهم. شرح تفاعلي، رسومات توضيحية، ومتابعة مستمرة
+          توصلك للدرجة النهائية بإذن الله.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="register.html" id="heroRegister">
+            ابدأ رحلتك الآن
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#grades">
+            <i class="fa-solid fa-book-open"></i>
+            تصفّح الصفوف
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-body">
+              <span class="stat-num" data-target="5123">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">الطلاب النشطين</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><i class="fa-solid fa-circle-play"></i></div>
+            <div class="stat-body">
+              <span class="stat-num" data-target="25">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">الدورات التدريبية</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+            <div class="stat-body">
+              <span class="stat-num" data-target="100">0</span><span class="stat-plus">%</span>
+              <span class="stat-label">متابعة مستمرة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-glow"></div>
+          <div class="teacher-frame">
+            <img src="https://cdn.infinityacademy.app/images/lwyFNC6p0geT11mEHr37gxj6tAWfhbR4h2RGH1QB.png" alt="الأستاذة منى الجنيدي" class="teacher-img">
+          </div>
+          <div class="floating-note note-a">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>شرح مبسط + رسومات</span>
+          </div>
+          <div class="floating-note note-b">
+            <i class="fa-solid fa-star"></i>
+            <span>متابعة لحد الامتحان</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#grades" aria-label="اسحب للأسفل">
+      <span>اكتشف المزيد</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+  <!-- GRADES / YEARS -->
+  <section class="section section-grades" id="grades">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>الصفوف الدراسية</p>
+        <h2 class="section-title">اختار <span class="accent">صفّك</span> وابدأ</h2>
+        <p class="section-desc">محتوى منظّم لكل صف دراسي في مادتي الأحياء والجيولوجيا، محاضرات، اختبارات، ومتابعة مستمرة على مدار السنة.</p>
+      </div>
+
+      <div class="grades-grid">
+        <article class="grade-card">
+          <div class="grade-icon">
+            <i class="fa-solid fa-1"></i>
+          </div>
+          <div class="grade-body">
+            <span class="grade-tag">المرحلة الثانوية</span>
+            <h3 class="grade-title">الصف الأول الثانوي</h3>
+            <p class="grade-text">أساس قوي في الأحياء والجيولوجيا من البداية. شرح مبسّط للمفاهيم وبناء فهم صحيح للمادة.</p>
+            <ul class="grade-meta">
+              <li><i class="fa-solid fa-circle-play"></i> محاضرات أسبوعية</li>
+              <li><i class="fa-solid fa-file-lines"></i> واجبات واختبارات</li>
+            </ul>
+          </div>
+          <a class="grade-link" href="register.html?grade=1">
+            <span>ادخل للصف</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </article>
+
+        <article class="grade-card featured">
+          <div class="featured-ribbon">الأكثر اشتراكاً</div>
+          <div class="grade-icon">
+            <i class="fa-solid fa-2"></i>
+          </div>
+          <div class="grade-body">
+            <span class="grade-tag">المرحلة الثانوية</span>
+            <h3 class="grade-title">الصف الثاني الثانوي</h3>
+            <p class="grade-text">تعمّق في المناهج وفهم الرسومات والتجارب مع تدريب مكثف على أسئلة النظام الجديد.</p>
+            <ul class="grade-meta">
+              <li><i class="fa-solid fa-circle-play"></i> شرح تفصيلي</li>
+              <li><i class="fa-solid fa-chart-line"></i> متابعة مستمرة</li>
+            </ul>
+          </div>
+          <a class="grade-link" href="register.html?grade=2">
+            <span>ادخل للصف</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </article>
+
+        <article class="grade-card">
+          <div class="grade-icon">
+            <i class="fa-solid fa-3"></i>
+          </div>
+          <div class="grade-body">
+            <span class="grade-tag">الثانوية العامة</span>
+            <h3 class="grade-title">الصف الثالث الثانوي</h3>
+            <p class="grade-text">تأهيل كامل للثانوية العامة: شرح، مراجعات نهائية، بنك أسئلة، وامتحانات شاملة.</p>
+            <ul class="grade-meta">
+              <li><i class="fa-solid fa-graduation-cap"></i> مراجعات نهائية</li>
+              <li><i class="fa-solid fa-clipboard-check"></i> امتحانات شاملة</li>
+            </ul>
+          </div>
+          <a class="grade-link" href="register.html?grade=3">
+            <span>ادخل للصف</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section-features" id="features">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>ليه تختارنا؟</p>
+        <h2 class="section-title">كل اللي تحتاجه <span class="accent">في مكان واحد</span></h2>
+        <p class="section-desc">منصة متكاملة تخليك تذاكر الأحياء والجيولوجيا بفهم ومتعة، مش حفظ وخلاص.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <h3>شرح مبسّط وواضح</h3>
+          <p>نحوّل أصعب أجزاء المنهج لشرح سهل برسومات وتوضيحات تثبّت المعلومة.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-display"></i></div>
+          <h3>محاضرات عالية الجودة</h3>
+          <p>فيديوهات بجودة عالية تقدر تشوفها في أي وقت ومن أي مكان ومن على موبايلك.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+          <h3>اختبارات وواجبات</h3>
+          <p>تدريب مستمر بعد كل محاضرة بأسئلة على نظام الامتحان لقياس مستواك.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>دعم ومتابعة</h3>
+          <p>متابعة مستمرة للإجابة على أسئلتك ومتابعة التزامك أولاً بأول.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3>ملازم وملخصات</h3>
+          <p>ملخصات ورسومات مركّزة تخلّي المراجعة قبل الامتحان سهلة وسريعة.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h3>تابع من أي مكان</h3>
+          <p>المنصة شغالة على الموبايل والكمبيوتر عشان تذاكر في أي وقت يناسبك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-about" id="about">
+    <div class="container about-inner">
+      <div class="about-visual">
+        <div class="about-image-wrap">
+          <div class="about-photo-frame">
+            <img src="https://cdn.infinityacademy.app/images/TcRLpwUjniLvC88Wij8osLwRZhf5svSC7aQIf6de.png" alt="الأستاذة منى الجنيدي" class="about-photo">
+          </div>
+          <div class="about-float-card">
+            <span class="about-float-num">+10</span>
+            <span class="about-float-text">سنوات خبرة</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>عن المدرّسة</p>
+        <h2 class="section-title">الأستاذة <span class="accent">منى الجنيدي</span> مُعدة أوائل</h2>
+        <p class="section-desc about-desc">
+          مرحبًا بك في أكاديميتنا عبر الإنترنت، مكانك المثالي لاكتساب المعرفة وتطوير مهاراتك من خلال
+          منصتنا التعليمية المتقدمة. نحن نقدم مجموعة متنوعة من الدورات والمحاضرات التعليمية في مادتي
+          الجيولوجيا والأحياء للمرحلة الثانوية.
+        </p>
+        <ul class="about-list">
+          <li><i class="fa-solid fa-circle-check"></i> شرح مبسّط مبني على الفهم مش الحفظ</li>
+          <li><i class="fa-solid fa-circle-check"></i> تغطية كاملة للمنهج بأحدث نظام</li>
+          <li><i class="fa-solid fa-circle-check"></i> متابعة وامتحانات دورية لقياس المستوى</li>
+          <li><i class="fa-solid fa-circle-check"></i> مراجعات نهائية قبل الامتحان</li>
+        </ul>
+        <div class="about-actions">
+          <a class="btn btn-primary" href="register.html">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></a>
+          <a class="btn btn-outline" href="https://t.me/+201023081831" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container cta-inner">
+      <div class="cta-copy">
+        <h2>جاهز تبدأ رحلة التفوق في الأحياء؟</h2>
+        <p>سجّل دلوقتي وابدأ معانا من أول محاضرة. مستقبلك يبدأ بخطوة.</p>
+      </div>
+      <a class="btn btn-light btn-lg" href="register.html">
+        أنشئ حسابك الآن
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img class="footer-logo-img" src="https://cdn.infinityacademy.app/images/NIKuKwms80oCGlVPXquVJgTrfjE7CwcOIICK8494.png" alt="منى الجنيدي">
+          <div>
+            <div class="footer-name">MONA ELGNEDY</div>
+            <div class="footer-sub">منصة الأحياء والجيولوجيا للثانوية العامة</div>
+          </div>
+        </div>
+        <p class="footer-about">منصة تعليمية متخصصة في مادتي الأحياء والجيولوجيا لطلاب المرحلة الثانوية. هدفنا تبسيط العلم وبناء جيل فاهم.</p>
+        <a class="footer-portal" href="https://monaelgnedyplus.infinityapp.app/parent-portal/login" target="_blank" rel="noopener">
+          <i class="fa-solid fa-user-shield"></i> تسجيل الدخول كولي أمر
+        </a>
+        <div class="socials">
+          <a class="social" href="https://youtube.com/@biogeomonaelgnedy1?si=aSRsijVi98XnOS95" target="_blank" rel="noopener" aria-label="يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+          <a class="social" href="https://www.instagram.com/ms_mona_elgnedy1?igsh=MWh5bXg4dHg2NWowYQ==" target="_blank" rel="noopener" aria-label="إنستجرام"><i class="fa-brands fa-instagram"></i></a>
+          <a class="social" href="https://m.facebook.com/groups/2794018527554422/?ref=share&mibextid=NSMWBT" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="social" href="https://t.me/+201023081831" target="_blank" rel="noopener" aria-label="تيليجرام"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#grades">الصفوف الدراسية</a></li>
+          <li><a href="#about">عن المدرّسة</a></li>
+          <li><a href="https://monaelgnedyplus.infinityapp.app/books" target="_blank" rel="noopener">متجر الكتب</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>حسابي</h4>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="https://monaelgnedyplus.infinityapp.app/parent-portal/login" target="_blank" rel="noopener">دخول ولي الأمر</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-phone"></i> <a class="ltr-link" href="tel:+201023081831" dir="ltr">+20 102 308 1831</a></li>
+          <li><i class="fa-brands fa-telegram"></i> <a href="https://t.me/+201023081831" target="_blank" rel="noopener">تليجرام</a></li>
+          <li><i class="fa-solid fa-location-dot"></i> <span>مصر</span></li>
+        </ul>
+        <div class="footer-apps">
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.geek.infinity.monaelgnedyplus" target="_blank" rel="noopener" aria-label="Google Play">
+            <i class="fa-brands fa-google-play"></i>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> جميع الحقوق محفوظة - <strong>MONA ELGNEDY</strong></p>
+      <p class="powered">تطوير By <a href="#" class="dev-credit">Mohaned Hany</a></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+

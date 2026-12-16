@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="تسجيل الدخول إلى منصة الأستاذة منى الجنيدي للأحياء والجيولوجيا." />
+  <title>تسجيل الدخول | منى الجنيدي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="auth-top">
+    <a class="auth-back" href="index.html">
+      <i class="fa-solid fa-arrow-right"></i>
+      <span>العودة للرئيسية</span>
+    </a>
+    <div class="auth-top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع" title="تبديل الوضع">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-head">
+        <p class="auth-kicker"><i class="fa-solid fa-dna"></i> منصة منى الجنيدي</p>
+        <h1 class="auth-title">تسجيل الدخول</h1>
+        <p class="auth-sub">أهلاً بعودتك! كمّل مذاكرتك من حيث وقفت.</p>
+      </div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="auth-field">
+          <label for="loginPhone">رقم الموبايل</label>
+          <div class="auth-input-wrap">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" id="loginPhone" name="phone" placeholder="01xxxxxxxxx" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="loginPassword">كلمة المرور</label>
+          <div class="auth-input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPassword" name="password" placeholder="اكتب كلمة المرور" autocomplete="current-password" required>
+            <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="إظهار كلمة المرور">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" name="remember">
+            <span>تذكرني</span>
+          </label>
+          <a class="auth-link" href="forgot-password.html">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">تسجيل الدخول</button>
+
+        <p class="auth-alt">ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+      </form>
+
+      <div class="auth-success" id="authSuccess">تم تسجيل الدخول بنجاح (تجريبي).</div>
+      <div class="auth-note">هذه واجهة تجريبية للعرض. لربطها بالنظام الفعلي استخدم صفحة الدخول الأصلية.</div>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <p>© <span id="year"></span> <strong>MONA ELGNEDY</strong> &middot; تطوير By <span class="dev-credit">Mohaned Hany</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // password toggle
+    document.querySelectorAll('.toggle-pass').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var input = document.getElementById(btn.getAttribute('data-target'));
+        if (!input) return;
+        var isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        var icon = btn.querySelector('i');
+        if (icon) icon.className = isPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      });
+    });
+
+    // demo submit
+    var form = document.getElementById('loginForm');
+    var success = document.getElementById('authSuccess');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var phone = document.getElementById('loginPhone').value.trim();
+      var pass = document.getElementById('loginPassword').value.trim();
+      if (!phone || !pass) {
+        if (!phone) document.getElementById('loginPhone').focus();
+        else document.getElementById('loginPassword').focus();
+        return;
+      }
+      success.textContent = 'تم تسجيل الدخول بنجاح (تجريبي).';
+      success.classList.add('show');
+    });
+
+
+  </script>
+</body>
+</html>
+
+

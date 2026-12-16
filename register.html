@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="إنشاء حساب جديد على منصة الأستاذة منى الجنيدي للأحياء والجيولوجيا." />
+  <title>إنشاء حساب | منى الجنيدي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="auth-top">
+    <a class="auth-back" href="index.html">
+      <i class="fa-solid fa-arrow-right"></i>
+      <span>العودة للرئيسية</span>
+    </a>
+    <div class="auth-top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع" title="تبديل الوضع">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card auth-card-wide">
+      <div class="auth-head">
+        <p class="auth-kicker"><i class="fa-solid fa-dna"></i> منصة منى الجنيدي</p>
+        <h1 class="auth-title" id="pageTitle">إنشاء حساب جديد</h1>
+        <p class="auth-sub" id="pageSub">انضم لينا وابدأ رحلة التفوق في الأحياء والجيولوجيا.</p>
+      </div>
+
+      <div class="auth-steps" aria-label="خطوات إنشاء الحساب">
+        <div class="auth-step active" id="s1"><span></span></div>
+        <div class="auth-step" id="s2"><span></span></div>
+      </div>
+
+      <!-- STEP 1: details -->
+      <div id="step1">
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="auth-field">
+            <label for="regName">الاسم بالكامل</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="regName" name="name" placeholder="اكتب اسمك الثلاثي" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regPhone">رقم الموبايل</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="regPhone" name="phone" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regGrade">الصف الدراسي</label>
+            <select id="regGrade" name="grade" required>
+              <option value="" disabled selected>اختر الصف الدراسي</option>
+              <option value="1">الصف الأول الثانوي</option>
+              <option value="2">الصف الثاني الثانوي</option>
+              <option value="3">الصف الثالث الثانوي</option>
+            </select>
+          </div>
+
+          <div class="auth-field">
+            <label for="regPassword">كلمة المرور</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="regPassword" name="password" placeholder="أنشئ كلمة مرور" autocomplete="new-password" required>
+              <button type="button" class="toggle-pass" data-target="regPassword" aria-label="إظهار كلمة المرور">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regPassword2">تأكيد كلمة المرور</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="regPassword2" name="password2" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password" required>
+              <button type="button" class="toggle-pass" data-target="regPassword2" aria-label="إظهار كلمة المرور">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit">متابعة وتأكيد الرقم</button>
+
+          <p class="auth-alt">لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+        </form>
+      </div>
+
+      <!-- STEP 2: OTP verification -->
+      <div id="step2" class="auth-hidden">
+        <button type="button" class="back-link-btn" id="backTo1"><i class="fa-solid fa-arrow-right"></i> تعديل البيانات</button>
+        <p class="otp-hint">تم إرسال كود تأكيد مكوّن من 6 أرقام إلى رقمك <strong id="otpTarget"></strong></p>
+        <div class="otp-inputs" id="otpInputs">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 1">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 2">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 3">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 4">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 5">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 6">
+        </div>
+        <div class="resend-row">
+          <span>لم يصلك الكود؟ </span>
+          <button type="button" class="resend-btn" id="resendBtn">إعادة الإرسال</button>
+          <span id="resendTimer" style="display:none;"></span>
+        </div>
+        <button type="button" class="btn btn-primary auth-submit" id="verifyBtn" style="margin-top:18px;">تأكيد وإنشاء الحساب</button>
+      </div>
+
+      <div class="auth-success" id="authSuccess">تم إنشاء الحساب بنجاح (تجريبي).</div>
+      <div class="auth-note" id="demoNote">واجهة تجريبية للعرض. إرسال كود التفعيل الحقيقي على الموبايل يتم بعد ربط المنصة بالباك إند وخدمة SMS.</div>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <p>© <span id="year"></span> <strong>MONA ELGNEDY</strong> &middot; تطوير By <span class="dev-credit">Mohaned Hany</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      // preselect grade from query (?grade=1|2|3)
+      var params = new URLSearchParams(window.location.search);
+      var g = params.get('grade');
+      if (g) { var sel = document.getElementById('regGrade'); if (sel) sel.value = g; }
+
+      // password toggle
+      document.querySelectorAll('.toggle-pass').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var input = document.getElementById(btn.getAttribute('data-target'));
+          if (!input) return;
+          var isPass = input.type === 'password';
+          input.type = isPass ? 'text' : 'password';
+          var icon = btn.querySelector('i');
+          if (icon) icon.className = isPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        });
+      });
+
+      var form = document.getElementById('registerForm');
+      var success = document.getElementById('authSuccess');
+      var step1 = document.getElementById('step1');
+      var step2 = document.getElementById('step2');
+      var s1 = document.getElementById('s1');
+      var s2 = document.getElementById('s2');
+      var pageTitle = document.getElementById('pageTitle');
+      var pageSub = document.getElementById('pageSub');
+      var otpTarget = document.getElementById('otpTarget');
+      var pendingPhone = '';
+
+      function showStep(n){
+        step1.classList.toggle('auth-hidden', n !== 1);
+        step2.classList.toggle('auth-hidden', n !== 2);
+        s1.className = 'auth-step ' + (n === 1 ? 'active' : 'done');
+        s2.className = 'auth-step ' + (n === 2 ? 'active' : '');
+        success.classList.remove('show');
+        success.style.display = '';
+        if (n === 1) {
+          pageTitle.textContent = 'إنشاء حساب جديد';
+          pageSub.textContent = 'انضم لينا وابدأ رحلة التفوق في الأحياء والجيولوجيا.';
+        } else {
+          pageTitle.textContent = 'تأكيد رقم الموبايل';
+          pageSub.textContent = 'أدخل الكود اللي اتبعتلك على موبايلك لتفعيل الحساب.';
+        }
+      }
+
+      function showError(msg){
+        success.textContent = msg;
+        success.style.display = 'block';
+        success.style.background = '#fff5f5';
+        success.style.borderColor = '#f1caca';
+        success.style.color = '#c44a4a';
+        success.classList.add('show');
+      }
+      function clearError(){
+        success.classList.remove('show');
+        success.style.background = '';
+        success.style.borderColor = '';
+        success.style.color = '';
+        success.style.display = '';
+      }
+
+      // STEP 1 submit -> go to OTP
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearError();
+        var name = document.getElementById('regName').value.trim();
+        var phone = document.getElementById('regPhone').value.trim();
+        var grade = document.getElementById('regGrade').value;
+        var pass = document.getElementById('regPassword').value;
+        var pass2 = document.getElementById('regPassword2').value;
+
+        if (!name) { document.getElementById('regName').focus(); return; }
+        if (!phone) { document.getElementById('regPhone').focus(); return; }
+        if (!grade) { document.getElementById('regGrade').focus(); return; }
+        if (!pass) { document.getElementById('regPassword').focus(); return; }
+        if (pass.length < 6) { showError('كلمة المرور يجب أن تكون 6 أحرف/أرقام على الأقل.'); return; }
+        if (pass !== pass2) { showError('كلمتا المرور غير متطابقتين.'); document.getElementById('regPassword2').focus(); return; }
+
+        pendingPhone = phone;
+        otpTarget.textContent = phone;
+        showStep(2);
+        startResendTimer();
+        otpInputs.forEach(function(i){ i.value = ''; });
+        otpInputs[0].focus();
+      });
+
+      document.getElementById('backTo1').addEventListener('click', function(){ showStep(1); });
+
+      // OTP inputs
+      var otpInputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
+      otpInputs.forEach(function(inp, idx){
+        inp.addEventListener('input', function(){
+          this.value = this.value.replace(/[^0-9]/g, '').slice(0,1);
+          if (this.value && idx < otpInputs.length - 1) otpInputs[idx+1].focus();
+        });
+        inp.addEventListener('keydown', function(e){
+          if (e.key === 'Backspace' && !this.value && idx > 0) otpInputs[idx-1].focus();
+        });
+        inp.addEventListener('paste', function(e){
+          var paste = (e.clipboardData || window.clipboardData).getData('text') || '';
+          var digits = paste.replace(/[^0-9]/g, '').slice(0,6).split('');
+          if (digits.length) {
+            e.preventDefault();
+            digits.forEach(function(d,i){ if (otpInputs[i]) otpInputs[i].value = d; });
+            otpInputs[Math.min(digits.length, 5)].focus();
+          }
+        });
+      });
+      function getOtp(){ return otpInputs.map(function(i){ return i.value; }).join(''); }
+
+      // resend timer
+      var resendBtn = document.getElementById('resendBtn');
+      var resendTimer = document.getElementById('resendTimer');
+      var timerHandle = null;
+      function startResendTimer(){
+        var sec = 60;
+        resendBtn.disabled = true;
+        resendTimer.style.display = 'inline';
+        resendTimer.textContent = ' (' + sec + ' ث)';
+        clearInterval(timerHandle);
+        timerHandle = setInterval(function(){
+          sec--;
+          resendTimer.textContent = ' (' + sec + ' ث)';
+          if (sec <= 0) { clearInterval(timerHandle); resendBtn.disabled = false; resendTimer.style.display = 'none'; }
+        }, 1000);
+      }
+      resendBtn.addEventListener('click', function(){
+        if (resendBtn.disabled) return;
+        startResendTimer();
+        clearError();
+        success.style.background = '';
+        success.style.borderColor = '';
+        success.style.color = '';
+        success.style.display = '';
+        success.textContent = 'تم إعادة إرسال الكود (تجريبي) إلى ' + pendingPhone;
+        success.classList.add('show');
+      });
+
+      // verify
+      document.getElementById('verifyBtn').addEventListener('click', function(){
+        var code = getOtp();
+        if (code.length < 6) {
+          var firstEmpty = otpInputs.find(function(i){ return !i.value; });
+          if (firstEmpty) firstEmpty.focus();
+          return;
+        }
+        clearError();
+        // DEMO: accept any 6-digit code. In production this verifies via backend.
+        success.style.background = '';
+        success.style.borderColor = '';
+        success.style.color = '';
+        success.style.display = '';
+        success.textContent = 'تم تأكيد رقمك وإنشاء الحساب بنجاح (تجريبي). يمكنك الآن تسجيل الدخول.';
+        success.classList.add('show');
+        document.getElementById('verifyBtn').disabled = true;
+        document.getElementById('verifyBtn').textContent = 'تم إنشاء الحساب ✓';
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
