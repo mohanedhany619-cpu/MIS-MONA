@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="تسجيل ولي الأمر - منصة الأستاذة منى الجنيدي للأحياء والجيولوجيا." />
+  <title>تسجيل ولي الأمر | منى الجنيدي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body class="auth-page">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="auth-top">
+    <a class="auth-back" href="index.html">
+      <i class="fa-solid fa-arrow-right"></i>
+      <span>العودة للرئيسية</span>
+    </a>
+    <div class="auth-top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع" title="تبديل الوضع">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card auth-card-wide">
+      <div class="auth-head">
+        <p class="auth-kicker"><i class="fa-solid fa-user-shield"></i> بوابة ولي الأمر</p>
+        <h1 class="auth-title" id="pageTitle">تسجيل ولي الأمر</h1>
+        <p class="auth-sub" id="pageSub">تابع مستوى ابنك، حضوره، وآخر فيديو شاهده من مكان واحد.</p>
+      </div>
+
+      <div class="auth-steps" aria-label="خطوات التسجيل">
+        <div class="auth-step active" id="s1"><span></span></div>
+        <div class="auth-step" id="s2"><span></span></div>
+      </div>
+
+      <div id="step1">
+        <form class="auth-form" id="parentForm" novalidate>
+          <div class="auth-field">
+            <label for="pName">اسم ولي الأمر</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="pName" placeholder="الاسم بالكامل" autocomplete="name" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="pPhone">رقم الموبايل</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="pPhone" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="pStudent">اسم الطالب</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-user-graduate"></i>
+              <input type="text" id="pStudent" placeholder="اسم ابنك/ابنتك" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="pGrade">صف الطالب</label>
+            <select id="pGrade" required>
+              <option value="" disabled selected>اختر الصف</option>
+              <option value="1">الصف الأول الثانوي</option>
+              <option value="2">الصف الثاني الثانوي</option>
+              <option value="3">الصف الثالث الثانوي</option>
+            </select>
+          </div>
+          <div class="auth-field">
+            <label for="pPass">كلمة المرور</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="pPass" placeholder="أنشئ كلمة مرور" autocomplete="new-password" required>
+              <button type="button" class="toggle-pass" data-target="pPass" aria-label="إظهار كلمة المرور">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">متابعة وتأكيد الرقم</button>
+          <p class="auth-alt">ولي أمر مسجل بالفعل؟ <a href="parent-login.html">دخول ولي الأمر</a></p>
+        </form>
+      </div>
+
+      <div id="step2" class="auth-hidden">
+        <button type="button" class="back-link-btn" id="backTo1"><i class="fa-solid fa-arrow-right"></i> تعديل البيانات</button>
+        <p class="otp-hint">تم إرسال كود تأكيد إلى رقمك <strong id="otpTarget"></strong></p>
+        <div class="otp-inputs">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 1">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 2">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 3">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 4">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 5">
+          <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="رقم 6">
+        </div>
+        <div class="resend-row">
+          <span>لم يصلك الكود؟ </span>
+          <button type="button" class="resend-btn" id="resendBtn">إعادة الإرسال</button>
+          <span id="resendTimer" style="display:none;"></span>
+        </div>
+        <button type="button" class="btn btn-primary auth-submit" id="verifyBtn" style="margin-top:18px;">تأكيد وإنشاء الحساب</button>
+      </div>
+
+      <div class="auth-success" id="authSuccess"></div>
+      <div class="auth-note">واجهة تجريبية للعرض. التفعيل والإرسال الحقيقي يتم بعد ربط المنصة بالنظام الخلفي.</div>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <p>© <span id="year"></span> <strong>MONA ELGNEDY</strong> &middot; تطوير By <span class="dev-credit">Mohaned Hany</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      document.querySelectorAll('.toggle-pass').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var input = document.getElementById(btn.getAttribute('data-target'));
+          if (!input) return;
+          var isPass = input.type === 'password';
+          input.type = isPass ? 'text' : 'password';
+          var icon = btn.querySelector('i');
+          if (icon) icon.className = isPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        });
+      });
+
+      var form = document.getElementById('parentForm');
+      var success = document.getElementById('authSuccess');
+      var step1 = document.getElementById('step1');
+      var step2 = document.getElementById('step2');
+      var s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
+      var title = document.getElementById('pageTitle');
+      var sub = document.getElementById('pageSub');
+      var otpInputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
+
+      function showStep(n){
+        step1.classList.toggle('auth-hidden', n !== 1);
+        step2.classList.toggle('auth-hidden', n !== 2);
+        s1.className = 'auth-step ' + (n === 1 ? 'active' : 'done');
+        s2.className = 'auth-step ' + (n === 2 ? 'active' : '');
+        success.classList.remove('show');
+        if (n === 2) { title.textContent = 'تأكيد رقم ولي الأمر'; sub.textContent = 'أدخل الكود المرسل إلى موبايلك.'; }
+        else { title.textContent = 'تسجيل ولي الأمر'; sub.textContent = 'تابع مستوى ابنك، حضوره، وآخر فيديو شاهده من مكان واحد.'; }
+      }
+      function err(msg){
+        success.textContent = msg;
+        success.style.display = 'block';
+        success.style.background = '#fff5f5';
+        success.style.borderColor = '#f1caca';
+        success.style.color = '#c44a4a';
+        success.classList.add('show');
+      }
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        success.classList.remove('show');
+        var name = document.getElementById('pName').value.trim();
+        var phone = document.getElementById('pPhone').value.trim();
+        var student = document.getElementById('pStudent').value.trim();
+        var grade = document.getElementById('pGrade').value;
+        var pass = document.getElementById('pPass').value;
+        if (!name) { document.getElementById('pName').focus(); return; }
+        if (!phone) { document.getElementById('pPhone').focus(); return; }
+        if (!student) { document.getElementById('pStudent').focus(); return; }
+        if (!grade) { document.getElementById('pGrade').focus(); return; }
+        if (pass.length < 6) { err('كلمة المرور يجب أن تكون 6 أحرف/أرقام على الأقل.'); return; }
+        document.getElementById('otpTarget').textContent = phone;
+        showStep(2);
+        otpInputs.forEach(function(i){ i.value = ''; });
+        otpInputs[0].focus();
+      });
+      document.getElementById('backTo1').addEventListener('click', function(){ showStep(1); });
+      otpInputs.forEach(function(inp, idx){
+        inp.addEventListener('input', function(){
+          this.value = this.value.replace(/[^0-9]/g, '').slice(0,1);
+          if (this.value && idx < otpInputs.length - 1) otpInputs[idx+1].focus();
+        });
+        inp.addEventListener('keydown', function(e){
+          if (e.key === 'Backspace' && !this.value && idx > 0) otpInputs[idx-1].focus();
+        });
+        inp.addEventListener('paste', function(e){
+          var paste = (e.clipboardData || window.clipboardData).getData('text') || '';
+          var digits = paste.replace(/[^0-9]/g, '').slice(0,6).split('');
+          if (digits.length) {
+            e.preventDefault();
+            digits.forEach(function(d,i){ if (otpInputs[i]) otpInputs[i].value = d; });
+            otpInputs[Math.min(digits.length, 5)].focus();
+          }
+        });
+      });
+      var resendBtn = document.getElementById('resendBtn');
+      var resendTimer = document.getElementById('resendTimer');
+      var timerHandle = null;
+      function startTimer(){
+        var sec = 60;
+        resendBtn.disabled = true;
+        resendTimer.style.display = 'inline';
+        resendTimer.textContent = ' (' + sec + ' ث)';
+        clearInterval(timerHandle);
+        timerHandle = setInterval(function(){
+          sec--;
+          resendTimer.textContent = ' (' + sec + ' ث)';
+          if (sec <= 0) { clearInterval(timerHandle); resendBtn.disabled = false; resendTimer.style.display = 'none'; }
+        }, 1000);
+      }
+      resendBtn.addEventListener('click', function(){
+        if (resendBtn.disabled) return;
+        startTimer();
+      });
+      document.getElementById('verifyBtn').addEventListener('click', function(){
+        var code = otpInputs.map(function(i){ return i.value; }).join('');
+        if (code.length < 6) { var empty = otpInputs.find(function(i){ return !i.value; }); if (empty) empty.focus(); return; }
+        success.style.background = '';
+        success.style.borderColor = '';
+        success.style.color = '';
+        success.style.display = '';
+        success.textContent = 'تم إنشاء حساب ولي الأمر بنجاح (تجريبي).';
+        success.classList.add('show');
+        this.disabled = true;
+        this.textContent = 'تم إنشاء الحساب ✓';
+      });
+    })();
+  </script>
+</body>
+</html>
